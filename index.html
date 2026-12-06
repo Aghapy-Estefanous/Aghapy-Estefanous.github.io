@@ -40,8 +40,8 @@ header.hero{padding:72px 0 48px}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:10px 0 14px;letter-spacing:-.02em}
 .lead{font-size:clamp(17px,2.2vw,19px);color:var(--muted);max-width:680px;margin:0 0 26px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:14px;margin-bottom:28px}
-.meta span::before{content:"• ";color:var(--accent)}
-.meta span:first-child::before{content:""}
+.meta > span::before{content:"• ";color:var(--accent)}
+.meta > span:first-child::before{content:""}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
 .btn:hover{text-decoration:none;border-color:var(--accent)}
@@ -83,9 +83,96 @@ ul.points li{margin:6px 0}
 .contact p{color:var(--muted);max-width:560px;margin:0 auto 22px}
 .contact .cta{justify-content:center}
 footer{padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+
+/* ---------- Animations ---------- */
+/* Scroll progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent),#a855f7,#ec4899);z-index:20}
+
+/* Floating gradient blobs behind the hero */
+header.hero{position:relative;overflow:hidden;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;z-index:-1}
+.blob.b1{width:380px;height:380px;background:var(--accent);top:-120px;right:-80px;animation:float1 14s ease-in-out infinite}
+.blob.b2{width:300px;height:300px;background:#a855f7;bottom:-140px;right:220px;animation:float2 18s ease-in-out infinite}
+.blob.b3{width:220px;height:220px;background:#ec4899;top:40px;right:340px;opacity:.2;animation:float1 22s ease-in-out infinite reverse}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.12)}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-30px) scale(.9)}}
+
+/* Hero entrance */
+.hero .enter{opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .enter:nth-child(1){animation-delay:.05s}
+.hero .enter:nth-child(2){animation-delay:.15s}
+.hero .enter:nth-child(3){animation-delay:.3s}
+.hero .enter:nth-child(4){animation-delay:.45s}
+.hero .enter:nth-child(5){animation-delay:.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Gradient shimmer on the name */
+h1 .name{background:linear-gradient(90deg,var(--text) 0%,var(--text) 40%,var(--accent) 50%,#a855f7 55%,var(--text) 65%,var(--text) 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out 1s infinite}
+@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+
+/* Waving hand */
+.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out 1.2s infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+
+/* Typing role */
+.typed{color:var(--accent)}
+.caret{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Status dot */
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.meta .avail::before{content:""}
+
+/* Buttons */
+.btn{transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px var(--accent)}
+.btn svg{transition:transform .3s}
+.btn:hover svg{transform:rotate(-12deg) scale(1.15)}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Cards: lift + mouse spotlight */
+.card{position:relative;transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.highlights .card{overflow:hidden}
+.highlights .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 14px 30px -18px var(--accent)}
+.highlights .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%)}
+.highlights .card:hover::before{opacity:1}
+.highlights .card > *{position:relative}
+
+/* Chips pop */
+.chip{transition:transform .2s,background .2s,color .2s,border-color .2s;cursor:default}
+.chip:hover{transform:translateY(-3px) rotate(-2deg);background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Bullet slide-in on hover */
+ul.points li{transition:transform .2s}
+ul.points li:hover{transform:translateX(4px)}
+
+/* Back to top */
+#toTop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  color:var(--text);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px) scale(.8);pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:15;font-size:18px}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Confetti */
+.confetti{position:fixed;width:8px;height:12px;top:-12px;z-index:30;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.9}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero .enter,.reveal{opacity:1!important;transform:none!important}
+  .blob{display:none}
+}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 
 <nav>
   <div class="wrap">
@@ -102,16 +189,17 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 
 <main id="top">
   <header class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
     <div class="wrap">
-      <div class="eyebrow">Software Engineer · C# / .NET · Azure</div>
-      <h1>Aghapy Estefanous</h1>
-      <p class="lead">I build production cloud software: REST APIs on .NET and Azure Functions, admin tools, and fast web experiences for users on slow networks. 2+ years shipping features for a US-based product company.</p>
-      <div class="meta">
+      <div class="eyebrow enter">&gt; <span class="typed" id="typed">Software Engineer</span><span class="caret" aria-hidden="true"></span></div>
+      <h1 class="enter"><span class="wave" aria-hidden="true">👋</span> <span class="name">Aghapy Estefanous</span></h1>
+      <p class="lead enter">I build production cloud software: REST APIs on .NET and Azure Functions, admin tools, and fast web experiences for users on slow networks. 2+ years shipping features for a US-based product company.</p>
+      <div class="meta enter">
         <span>Cairo, Egypt</span>
         <span>Software Engineer at Forgotten Mines</span>
-        <span>Available immediately</span>
+        <span class="avail"><span class="pulse" aria-hidden="true"></span>Available immediately</span>
       </div>
-      <div class="cta">
+      <div class="cta enter">
         <a class="btn primary" href="mailto:aghapyestefanos@gmail.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           Email me
@@ -254,8 +342,80 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Aghapy Estefanous</div>
+  <div class="wrap">© 2026 Aghapy Estefanous · <span id="hint">psst… try clicking the waving hand</span></div>
 </footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Typing role
+  const roles = ['Software Engineer', '.NET & C# Developer', 'Azure Functions Builder', 'API Designer', 'Slow-2G Speed Fixer'];
+  const el = document.getElementById('typed');
+  if (!reduce && el) {
+    let r = 0, i = roles[0].length, deleting = true;
+    const tick = () => {
+      const word = roles[r];
+      i += deleting ? -1 : 1;
+      el.textContent = word.slice(0, i);
+      let wait = deleting ? 45 : 85;
+      if (!deleting && i === word.length) { deleting = true; wait = 1800; }
+      else if (deleting && i === 0) { deleting = false; r = (r + 1) % roles.length; wait = 300; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 2200);
+  }
+
+  // Scroll reveal
+  const targets = document.querySelectorAll('section h2, section .card, section .note, .skills > div, .contact h3, .contact p, .contact .cta');
+  targets.forEach((t, n) => { t.classList.add('reveal'); t.style.transitionDelay = (n % 6) * 70 + 'ms'; });
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    targets.forEach(t => io.observe(t));
+  } else targets.forEach(t => t.classList.add('in'));
+
+  // Card spotlight follows the mouse
+  document.querySelectorAll('.highlights .card').forEach(c => c.addEventListener('pointermove', e => {
+    const b = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - b.top) + 'px');
+  }));
+
+  // Progress bar + back-to-top
+  const bar = document.getElementById('progress'), top = document.getElementById('toTop');
+  const onScroll = () => {
+    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+    top.classList.toggle('show', h.scrollTop > 500);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+  // Easter egg: click the waving hand for confetti
+  const colors = ['#2f5bea', '#a855f7', '#ec4899', '#22c55e', '#f59e0b'];
+  const burst = () => {
+    if (reduce) return;
+    for (let k = 0; k < 80; k++) {
+      const p = document.createElement('div');
+      p.className = 'confetti';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[k % colors.length];
+      p.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+      p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      p.style.animationDuration = 1.8 + Math.random() * 1.6 + 's';
+      p.style.animationDelay = Math.random() * .3 + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 4000);
+    }
+    const hint = document.getElementById('hint');
+    if (hint) hint.textContent = 'thanks for stopping by 🎉';
+  };
+  const hand = document.querySelector('.wave');
+  if (hand) { hand.style.cursor = 'pointer'; hand.setAttribute('role', 'button'); hand.setAttribute('aria-label', 'Celebrate'); hand.addEventListener('click', burst); }
+})();
+</script>
 
 </body>
 </html>
